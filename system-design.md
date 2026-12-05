@@ -178,7 +178,7 @@ sequenceDiagram
         opt Payload > 200 KB
             API->>S3: PutObject staging/YYYY/MM/DD/{event_id}.json
         end
-        API->>PG: BEGIN; INSERT INTO webhook_idempotency ... ON CONFLICT DO NOTHING
+        API->>PG: BEGIN + INSERT webhook_idempotency (ON CONFLICT DO NOTHING)
         alt Row Already Exists (Duplicate)
             PG-->>API: 0 rows returned
             API->>PG: ROLLBACK
